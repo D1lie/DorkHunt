@@ -31,7 +31,6 @@ export function isValidOrg(org: string): boolean {
 /** Google reads only the first 32 words of a query, so a long list would push the dork itself out. */
 export const MAX_EXCLUSIONS = 12
 
-/** The hosts from a list of exclusions that are inside the target domain. */
 export function hostsInside(domain: string, hosts: string[]): string[] {
   const inside = hosts
     .map((host) => ({ wildcard: /^\s*\*\./.test(host), name: normalizeTargetDomain(host) }))
@@ -40,7 +39,6 @@ export function hostsInside(domain: string, hosts: string[]): string[] {
   return [...new Set(inside)]
 }
 
-/** Turns raw form input into a usable target, or null when the domain is not valid yet. */
 export function parseTarget(domainInput: string, orgInput = "", excludeInput: string[] = []): Target | null {
   const domain = normalizeTargetDomain(domainInput)
   if (!isValidDomain(domain)) return null
@@ -76,12 +74,10 @@ export function hasPlaceholder(query: string): boolean {
   return query.search(PLACEHOLDER) !== -1
 }
 
-/** True when the dork cannot run until the user sets a target. */
 export function needsTarget(dork: Pick<Dork, "query">, target: Target | null): boolean {
   return !target && hasPlaceholder(dork.query)
 }
 
-/** Leaves out-of-scope hosts out of a query that searches the target's own domain. */
 function excludeHosts(query: string, platform: Platform, { domain, exclude }: Target): string {
   const own = {
     web: new RegExp(`(^|[\\s(])site:(\\*\\.)?${domain.replace(/\./g, "\\.")}(?=[\\s)/]|$)`),

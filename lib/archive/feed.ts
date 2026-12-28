@@ -11,7 +11,6 @@ const escapeXml = (text: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
 
-/** RSS with the newest dorks that scheduled updates found. */
 export function toRss(dorks: ArchiveEntry[], siteUrl: string): string {
   const items = dorks
     .filter((dork) => dork.added)

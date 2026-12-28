@@ -32,10 +32,8 @@ export default function DocsPage() {
       <Navbar />
       <DocsSidebar />
 
-      {/* Main Content */}
       <main className="lg:ml-64 pt-16">
         <div className="max-w-4xl mx-auto px-6 py-12">
-          {/* Header */}
           <div className="mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-xs text-green-400 mb-6">
               <BookOpen className="w-3 h-3" />
@@ -48,15 +46,14 @@ export default function DocsPage() {
               </h1>
             </div>
             <p className="text-xl text-gray-400">
-              Curated docs for using DorkHunt in authorized security research and bug bounty reconnaissance.
+              How to use DorkHunt, and what each part does.
             </p>
 
-            {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
               {[
-                { icon: BookOpen, label: "Curated Dorks", value: "900+" },
-                { icon: Zap, label: "AI Generation", value: "Enabled" },
-                { icon: Target, label: "Target Scoping", value: "Active" },
+                { icon: BookOpen, label: "Dorks", value: "900+" },
+                { icon: Zap, label: "Archive", value: "17,000+" },
+                { icon: Target, label: "Programs", value: "670+" },
                 { icon: Download, label: "Platforms", value: "Web, GitHub, Shodan, FOFA, urlscan.io" },
               ].map((stat, i) => (
                 <div
@@ -71,88 +68,86 @@ export default function DocsPage() {
             </div>
           </div>
 
-          {/* Overview */}
           <DocsSection id="overview" title="Overview">
             <p>
-              Welcome to DorkHunt! If you're a bug bounty hunter or security researcher, you know that reconnaissance is where every good finding starts. DorkHunt is designed to make that process faster, smarter, and way more organized.
+              DorkHunt is a library of search dorks for bug bounty recon. You give it a target, and it turns every dork into a search that stays on that target.
             </p>
             <p>
-              Think of it as your personal dork library and workshop. Instead of maintaining scattered text files or bookmarks, you get a clean interface to browse hundreds of curated search queries, generate new ones with AI, and keep everything scoped to your authorized targets. Whether you're hunting for exposed admin panels, API documentation, or security disclosure pages, DorkHunt helps you stay organized and efficient.
+              I built it because I was tired of keeping my dorks in random text files. It covers Google, GitHub, Shodan, FOFA and urlscan.io, and each dork opens on the site it was written for.
             </p>
             <div className="grid md:grid-cols-3 gap-4 mt-6">
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h4 className="font-semibold text-green-400 mb-2">Browse</h4>
-                <p className="text-sm text-gray-400">Explore 900+ curated dorks organized by platform, category and severity</p>
+                <p className="text-sm text-gray-400">About 900 dorks, sorted by platform, category and severity</p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h4 className="font-semibold text-green-400 mb-2">Generate</h4>
-                <p className="text-sm text-gray-400">Let AI create custom dorks based on what you're looking for</p>
+                <p className="text-sm text-gray-400">Describe what you need and AI writes the dorks</p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h4 className="font-semibold text-green-400 mb-2">Export</h4>
-                <p className="text-sm text-gray-400">Save your favorite queries and export them for later use</p>
+                <p className="text-sm text-gray-400">Save the good ones, or download the list</p>
               </div>
             </div>
           </DocsSection>
 
-          {/* What is DorkHunt */}
           <DocsSection id="what-is-dorkhunt" title="What is DorkHunt">
             <p>
-              At its core, DorkHunt is a search query management tool built specifically for security researchers. You know those Google dorks you've been collecting in random text files? This is where they live now.
+              A dork is a search query that finds things a site did not mean to make easy to find: login pages, config files, API docs, keys in public code.
             </p>
             <p>
-              But it's more than just a collection. DorkHunt helps you discover new queries, organize them by what they find, and automatically scope them to your target domains. It's like having a research assistant that remembers all your favorite recon techniques and applies them consistently.
+              DorkHunt keeps those queries in one place, tells you what each one is for, and adds your target so you don't have to edit them by hand.
             </p>
-            <p className="font-semibold text-white mt-4">The tool has two main areas:</p>
+            <p className="font-semibold text-white mt-4">There are three pages with dorks:</p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-              <li><span className="text-green-400 font-semibold">Dork Search</span> - Your main workspace. Browse default dorks, generate custom ones with AI, or combine both. Perfect when you need flexibility and want to experiment with different query combinations.</li>
-              <li><span className="text-green-400 font-semibold">Bug Bounty Dorks</span> - A focused collection of queries specifically for finding bug bounty programs, security policies, and disclosure pages. Great for program discovery and initial reconnaissance.</li>
+              <li><span className="text-green-400 font-semibold">Dork Search</span> - the library, and the box for generating more</li>
+              <li><span className="text-green-400 font-semibold">Archive</span> - 17,000 more from public collections, for when you need something specific</li>
+              <li><span className="text-green-400 font-semibold">Bug Bounty Dorks</span> - for finding programs and security contacts</li>
             </ul>
           </DocsSection>
 
-          {/* Core Features */}
           <DocsSection id="core-features" title="Core Features">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 {
-                  title: "Curated Dork Library",
-                  desc: "Browse 900+ curated queries for web search, GitHub code, Shodan, FOFA and urlscan.io.",
+                  title: "Dork Library",
+                  desc: "Dorks for web search, GitHub code, Shodan, FOFA and urlscan.io.",
                 },
                 {
-                  title: "AI-Assisted Generation",
-                  desc: "Generate custom dorks using AI based on your specific reconnaissance needs.",
+                  title: "Dork Generator",
+                  desc: "For when the library has nothing on the product you're looking at.",
                 },
                 {
-                  title: "Target-Aware Scoping",
-                  desc: "Scope every dork to your target, using the right syntax for each platform.",
+                  title: "Target Scoping",
+                  desc: "Your domain is added with the syntax each platform uses.",
                 },
                 {
                   title: "Category Filters",
-                  desc: "Filter dorks by type: PII, API, Admin/Login, Config Files, and more.",
+                  desc: "Show only API dorks, login pages, config files and so on.",
                 },
                 {
                   title: "Saved Dorks",
-                  desc: "Keep useful dorks in your browser and scope them again to any target.",
+                  desc: "Bookmark a dork and use it again on another target.",
                 },
                 {
                   title: "Export Options",
-                  desc: "Export filtered results to TXT or JSON formats for documentation and reporting.",
+                  desc: "Download the list as TXT or JSON.",
                 },
                 {
                   title: "One-Click Search",
-                  desc: "Open web dorks in Google, Bing, DuckDuckGo or Brave, and the rest on GitHub, Shodan, FOFA or urlscan.io.",
+                  desc: "Click a dork and it opens in a new tab, on the right site.",
                 },
                 {
                   title: "Program Scopes",
-                  desc: "Pick a public bug bounty program to fill in its targets and leave out its out-of-scope hosts.",
+                  desc: "Load the targets of a public program and skip its out-of-scope hosts.",
                 },
                 {
                   title: "Progress per Target",
-                  desc: "Open dorks one after another and see which ones you have already checked.",
+                  desc: "See which dorks you already checked for a target.",
                 },
                 {
-                  title: "Explained Results",
-                  desc: "Every dork says what it finds and which false positives to expect.",
+                  title: "Dork Details",
+                  desc: "What a dork finds, and the false positives to expect.",
                 },
               ].map((feature, i) => (
                 <div
@@ -166,13 +161,12 @@ export default function DocsPage() {
             </div>
           </DocsSection>
 
-          {/* Getting Started */}
           <DocsSection id="getting-started" title="Getting Started">
             <DocsCallout type="tip">
-              New to dorking? Start with Bug Bounty Dorks to see what's possible. The curated collection gives you a solid foundation before you start creating custom queries.
+              New to dorking? Look through Bug Bounty Dorks first. Most of them work without a target.
             </DocsCallout>
             <p className="mt-4">
-              Getting up and running with DorkHunt is straightforward. Here's the typical workflow most researchers follow:
+              Going through a new target:
             </p>
             <div className="mt-6 space-y-4">
               <div className="flex gap-4">
@@ -180,8 +174,8 @@ export default function DocsPage() {
                   1
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Pick Your Starting Point</h4>
-                  <p className="text-sm text-gray-400">Head to Dork Search if you want the full toolkit with AI generation, or jump into Bug Bounty Dorks for a curated collection focused on program discovery. Both work great, just depends on your current goal.</p>
+                  <h4 className="font-semibold text-white mb-1">Open Dork Search</h4>
+                  <p className="text-sm text-gray-400">Or open Bug Bounty Dorks if you are still looking for a program to hack on.</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -189,8 +183,8 @@ export default function DocsPage() {
                   2
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Find What You Need</h4>
-                  <p className="text-sm text-gray-400">Use the search bar to filter through existing dorks, or type in a topic like "api documentation" to generate fresh queries with AI. The search is smart - it looks through dork content and categories to surface relevant results.</p>
+                  <h4 className="font-semibold text-white mb-1">Set the Target</h4>
+                  <p className="text-sm text-gray-400">Type the domain, or find the program by name. If you know the company's GitHub organization, add that too.</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -198,8 +192,8 @@ export default function DocsPage() {
                   3
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Scope to Your Target</h4>
-                  <p className="text-sm text-gray-400">This is the important part. Enter your authorized target domain, and DorkHunt scopes every dork to it. Add the GitHub organization too, if you know it, to search only its code.</p>
+                  <h4 className="font-semibold text-white mb-1">Pick a Category</h4>
+                  <p className="text-sm text-gray-400">Secrets & Keys and Config Files are good to start with, because a hit there matters most.</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -207,8 +201,8 @@ export default function DocsPage() {
                   4
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Narrow Down by Category</h4>
-                  <p className="text-sm text-gray-400">Looking specifically for admin panels? API endpoints? Config files? Use the category filters to focus on exactly what you're hunting for. It's way faster than scrolling through everything.</p>
+                  <h4 className="font-semibold text-white mb-1">Go Through the Dorks</h4>
+                  <p className="text-sm text-gray-400">Open next opens them one at a time. Most return nothing, and that's normal.</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -216,40 +210,38 @@ export default function DocsPage() {
                   5
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Use Your Results</h4>
-                  <p className="text-sm text-gray-400">Click any dork to launch it in your search engine, copy individual queries, save your favorites to a list, or export everything to a file. Whatever fits your workflow.</p>
+                  <h4 className="font-semibold text-white mb-1">Save the Good Ones</h4>
+                  <p className="text-sm text-gray-400">Bookmark what worked. It will be there for the next target.</p>
                 </div>
               </div>
             </div>
           </DocsSection>
 
-          {/* Dork Search */}
           <DocsSection id="dork-search" title="Dork Search">
             <p>
-              Dork Search is your main workspace and probably where you'll spend most of your time. It loads the curated library, and you can add AI-generated dorks for anything the library does not cover.
+              This is the main page. It has the whole library, plus the box for generating your own dorks.
             </p>
-            <h4 className="font-semibold text-white mt-6 mb-3">Understanding the View Modes</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">View Modes</h4>
             <p>
-              Use the platform tabs to switch between web search, GitHub code, Shodan, FOFA and urlscan.io. The source tabs control where the dorks come from:
+              The first row of tabs picks the platform. The second row picks where the dorks come from:
             </p>
             <DocsTable
               headers={["Mode", "What You See"]}
               rows={[
-                ["Default", "Just the curated dorks from our collection - tried and tested queries that researchers use every day"],
-                ["Generated", "Only the AI-generated dorks based on your topic - fresh queries created specifically for what you're looking for"],
+                ["Default", "The library"],
+                ["Generated", "The dorks you just generated"],
                 ["Saved", "The dorks you bookmarked in this browser"],
-                ["All", "Everything combined, without duplicates"],
+                ["All", "All of the above, without duplicates"],
               ]}
             />
             <p className="mt-4">
-              Here's a pro tip: start in Default mode to see what's available, then generate some custom dorks and switch to All mode. This gives you the best of both worlds - proven queries plus fresh ideas from AI.
+              The filter box searches the dork, its category and its description, in any word order.
             </p>
             <DocsCallout type="note">
-              When you apply target scoping, it works across all modes. So whether you're viewing default, generated, or all dorks, your target domain gets applied consistently.
+              Your target stays set when you change tabs, and on the other pages too.
             </DocsCallout>
           </DocsSection>
 
-          {/* Bug Bounty Dorks */}
           <DocsSection id="archive" title="Dork Archive">
             <p>
               The archive holds the curated library plus dorks from seven public collections, including the Google Hacking Database and
@@ -261,20 +253,19 @@ export default function DocsPage() {
               follow the RSS feed at /feed.xml.
             </p>
             <p>
-              Use the archive when the curated library in Dork Search does not cover something, like one specific product.
-              Archived dorks are checked for valid syntax, but nobody has reviewed each one, and many from before 2015 look for
-              software that is rarely used today.
+              Use it to look for one specific product. Many of the dorks from before 2015 are for software that hardly anyone
+              runs now, so expect some dead ends.
             </p>
           </DocsSection>
 
           <DocsSection id="bug-bounty-dorks" title="Bug Bounty Dorks">
             <p>
-              Bug Bounty Dorks is your go-to page when you're looking for programs to participate in or trying to find security contact information for a company. It's a specialized collection focused entirely on finding bug bounty programs, vulnerability disclosure policies, and security team contact details.
+              These dorks find companies that accept bug reports: bounty programs, disclosure policies and security contacts.
             </p>
             <p>
-              This collection is particularly useful when you're expanding your target list or researching whether a company has a formal security program. Instead of manually searching for "security.txt" or "responsible disclosure" on every domain, you've got a ready-made toolkit.
+              Many programs are not on HackerOne or Bugcrowd. They are a page on the company's own site, and fewer people look at those.
             </p>
-            <h4 className="font-semibold text-white mt-6 mb-3">What You'll Find Here</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">Some of the Dorks</h4>
             <DocsCodeBlock
               code={`inurl:security.txt
 inurl:"responsible disclosure"
@@ -288,20 +279,19 @@ inurl:"vulnerability disclosure policy"
 inurl:"hall of fame" security`}
             />
             <p className="mt-4">
-              These queries are designed to surface program pages, policy documents, and contact information. You can search within the collection to find specific types of queries, copy individual dorks for quick use, save your favorites, or export the whole set for offline reference.
+              The topics at the top split them up, for example by self-hosted programs, new programs, industry or language.
             </p>
             <DocsCallout type="tip">
               To check one company, enter its domain and pick the "One company" topic. Those dorks look for its policy page, security contact and programs on the big platforms. The other topics search every company.
             </DocsCallout>
           </DocsSection>
 
-          {/* Target Filtering */}
           <DocsSection id="target-filtering" title="Target Filtering">
             <p>
-              Target filtering is probably the most important feature in DorkHunt, and here's why: it keeps you in scope. When you're doing security research, staying within your authorized boundaries isn't just good practice - it's essential.
+              Without a target, a dork searches the whole internet. With one, it stays on that domain.
             </p>
             <p>
-              Each platform scopes differently, so DorkHunt uses the right syntax for each one. Web dorks get site:, GitHub dorks get your organization or domain, Shodan dorks get hostname:, FOFA dorks get domain= and urlscan.io dorks get page.domain:.
+              Every platform has its own syntax for this. Web dorks get site:, GitHub dorks get your organization or domain, Shodan dorks get hostname:, FOFA dorks get domain= and urlscan.io dorks get page.domain:.
             </p>
             <h4 className="font-semibold text-white mt-6 mb-3">Start From a Program</h4>
             <p>
@@ -313,12 +303,12 @@ inurl:"hall of fame" security`}
             <DocsCallout type="warning">
               Scopes are saved twice a week and can change in between. Rules written as text, such as "no testing of /blog", cannot be turned into a search. Always read the program page before you test.
             </DocsCallout>
-            <h4 className="font-semibold text-white mt-6 mb-3">Work Through the List</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">Going Through the List</h4>
             <p>
-              With a target set, "Open next" opens the first dork you have not checked yet. Progress is kept in your browser for your last 20 targets. "Look beyond search engines" links to archived URLs, certificates and passive DNS for the target, without sending it any traffic.
+              With a target set, "Open next" opens the first dork you have not checked yet. Progress is kept in your browser for your last 20 targets. "More sources" links to archived URLs, certificates and passive DNS for the target, without sending it any traffic.
             </p>
-            <h4 className="font-semibold text-white mt-6 mb-3">How It Actually Works</h4>
-            <p>Let's say you're testing example.com. Here's what happens:</p>
+            <h4 className="font-semibold text-white mt-6 mb-3">Example</h4>
+            <p>With example.com as the target:</p>
             <DocsCodeBlock
               code={`You enter: example.com
 
@@ -332,9 +322,9 @@ Another example:
 Original: ext:env
 Scoped: site:example.com ext:env`}
             />
-            <h4 className="font-semibold text-white mt-6 mb-3">Smart Normalization</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">What You Can Paste</h4>
             <p>
-              DorkHunt is smart about how it handles your target input. You can paste in a full URL, and it'll extract just the domain:
+              A full URL works too. Only the domain is used:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>https://example.com → example.com</li>
@@ -345,18 +335,17 @@ Scoped: site:example.com ext:env`}
               Some dorks contain placeholders. {"{domain}"} becomes your target, {"{keyword}"} becomes its name without the ending, and {"{org}"} becomes the GitHub organization. These dorks need a target before they can run. Dorks that search a third-party site, like site:pastebin.com, keep that site and add your domain as a search term.
             </p>
             <DocsCallout type="tip">
-              The original dork is always preserved internally. If you clear the target field, you'll see the dorks in their original form. This makes it easy to switch between scoped and unscoped views.
+              Clear the target to see the original dorks again.
             </DocsCallout>
           </DocsSection>
 
-          {/* AI Generation */}
           <DocsSection id="ai-generation" title="AI Dork Generation">
             <p>
-              Describe what you're looking for and let AI write the dorks. The result is checked for valid syntax before you see it, and you can limit it to one platform with the platform tabs.
+              When the library has nothing for a product, describe what you're looking for and AI writes the dorks. Pick a platform tab first to get dorks for that platform only.
             </p>
             <h4 className="font-semibold text-white mt-6 mb-3">How to Use It</h4>
             <p>
-              Just type what you're hunting for in the search box. Be specific but natural - you're talking to an AI that understands context. Here are some examples:
+              Name the product or file you want. "Jenkins dashboards" gives better dorks than "vulnerable servers". Some that work:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4 text-gray-300">
               <li>"swagger api documentation"</li>
@@ -365,7 +354,7 @@ Scoped: site:example.com ext:env`}
               <li>"wordpress admin login pages"</li>
               <li>"exposed git repositories"</li>
             </ul>
-            <h4 className="font-semibold text-white mt-6 mb-3">What Happens Behind the Scenes</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">What Happens When You Generate</h4>
             <div className="space-y-3">
               <div className="flex gap-3">
                 <div className="text-green-400">→</div>
@@ -373,11 +362,11 @@ Scoped: site:example.com ext:env`}
               </div>
               <div className="flex gap-3">
                 <div className="text-green-400">→</div>
-                <div>DorkHunt sends your request to a secure backend API</div>
+                <div>Your description goes to the server, which asks the model</div>
               </div>
               <div className="flex gap-3">
                 <div className="text-green-400">→</div>
-                <div>The AI writes queries with a {"{domain}"} placeholder. Your target is never sent to it</div>
+                <div>It writes dorks with a {"{domain}"} placeholder. Your target is never sent</div>
               </div>
               <div className="flex gap-3">
                 <div className="text-green-400">→</div>
@@ -388,7 +377,7 @@ Scoped: site:example.com ext:env`}
                 <div>Your browser fills in your target, ready to use</div>
               </div>
             </div>
-            <h4 className="font-semibold text-white mt-6 mb-3">Real Example</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">Example Output</h4>
             <DocsCodeBlock
               code={`Topic: "swagger api documentation"
 
@@ -403,11 +392,10 @@ inurl:/v1/api-docs
 inurl:swagger.json`}
             />
             <DocsCallout type="note">
-              If the AI service is temporarily unavailable (quota limits, API issues, etc.), don't worry - DorkHunt still works perfectly with the default curated dorks. You just won't be able to generate new ones until the service is back.
+              The model is sometimes busy or over its limit. The library and the archive keep working when that happens.
             </DocsCallout>
           </DocsSection>
 
-          {/* Categories */}
           <DocsSection id="categories" title="Categories">
             <p>
               Every dork has a category that says what it finds, and a severity that says how serious a real result would be: high, medium, low or info. Severity is a guide for what to check first, not a verdict.
@@ -422,30 +410,29 @@ inurl:swagger.json`}
             />
             <h4 className="font-semibold text-white mt-6 mb-3">How Categorization Works</h4>
             <p>
-              Categories of curated dorks are part of the library. For AI-generated dorks, the AI picks one, and DorkHunt falls back to keywords when it does not.
+              Dorks in the library have a fixed category. For generated ones the AI picks it, and keywords are used when it doesn't.
             </p>
             <DocsCallout type="tip">
-              Use categories to speed up your workflow. Hunting for exposed APIs? Filter to just the API category. Looking for config files? Switch to Config Files. It's much faster than searching through everything.
+              The number next to a category is how many dorks it has on the platform you picked.
             </DocsCallout>
           </DocsSection>
 
-          {/* Saved Lists */}
           <DocsSection id="saved-lists" title="Saved Dorks">
             <p>
-              As you work with DorkHunt, you'll discover dorks that work really well for your testing style. Save them to find them again under the Saved tab.
+              Save a dork and it shows up under the Saved tab.
             </p>
             <p>
               Saved dorks keep their placeholders, so a dork you saved while working on one target can be scoped to the next one.
             </p>
-            <h4 className="font-semibold text-white mt-6 mb-3">Two Ways to Save</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">Saving</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h5 className="font-semibold text-green-400 mb-2">Save Individual Dorks</h5>
-                <p className="text-sm text-gray-400">See a dork you like? Click the save icon on its card. It gets added to your saved collection instantly. Perfect for building your toolkit one query at a time.</p>
+                <p className="text-sm text-gray-400">Click the bookmark on a dork. Click it again to remove it.</p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h5 className="font-semibold text-green-400 mb-2">Save a Whole Result Set</h5>
-                <p className="text-sm text-gray-400">Found a great combination of filters? Save All adds every matching dork to your saved collection.</p>
+                <p className="text-sm text-gray-400">Save All adds every dork in the current list.</p>
               </div>
             </div>
             <DocsCallout type="note">
@@ -453,16 +440,15 @@ inurl:swagger.json`}
             </DocsCallout>
           </DocsSection>
 
-          {/* Export Options */}
           <DocsSection id="export-options" title="Export Options">
             <p>
-              Sometimes you need to take your dorks offline - maybe for a report, to share with a team, or just to have a backup. DorkHunt lets you export your filtered results in two formats, each useful for different purposes.
+              You can download any list of dorks, for your notes, a script or a report.
             </p>
-            <h4 className="font-semibold text-white mt-6 mb-3">Choose Your Format</h4>
+            <h4 className="font-semibold text-white mt-6 mb-3">Formats</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
                 <h5 className="font-semibold text-green-400 mb-2">TXT Format</h5>
-                <p className="text-sm text-gray-400 mb-3">Simple, clean, one dork per line. Perfect for command-line tools, scripts, or just keeping a readable list. No frills, just the queries.</p>
+                <p className="text-sm text-gray-400 mb-3">One dork per line.</p>
                 <DocsCodeBlock
                   code={`site:example.com inurl:admin
 site:example.com inurl:login
@@ -487,14 +473,13 @@ site:example.com inurl:api/docs`}
               </div>
             </div>
             <p className="mt-4">
-              Here's the cool part: exports respect all your active filters. So if you've filtered to just API dorks, scoped to a target, and searched for "swagger", your export will contain exactly what you're seeing on screen. No surprises.
+              The export is the list on your screen, with the same filters and target.
             </p>
             <DocsCallout type="tip">
-              Export your dork lists before starting a test and include them in your final report. It documents your methodology and makes your findings more credible.
+              Some programs ask how you found a bug. An exported list answers that.
             </DocsCallout>
           </DocsSection>
 
-          {/* Search Engines */}
           <DocsSection id="search-engines" title="Search Engines">
             <p>
               Click a dork to open it. GitHub, Shodan, FOFA and urlscan.io dorks open on their own site, where you may need to be signed in. Web dorks open in the engine you choose in the sidebar.
@@ -502,9 +487,9 @@ site:example.com inurl:api/docs`}
             <h4 className="font-semibold text-white mt-6 mb-3">Supported Search Engines</h4>
             <div className="grid md:grid-cols-3 gap-4">
               {[
-                { name: "Google", desc: "The gold standard. Most comprehensive index and best operator support. Usually your first choice." },
+                { name: "Google", desc: "Supports the most operators. Start here." },
                 { name: "Bing", desc: "Sometimes surfaces different results than Google. DorkHunt translates intext: to inbody:. Bing does not document inurl:." },
-                { name: "DuckDuckGo", desc: "Privacy-focused. Supports fewer operators: intext: is not documented." },
+                { name: "DuckDuckGo", desc: "Good for a second look, but intext: is not documented." },
                 { name: "Brave", desc: "An independent index. Its operators are still experimental, and inurl: is not documented." },
               ].map((engine, i) => (
                 <div
@@ -517,17 +502,16 @@ site:example.com inurl:api/docs`}
               ))}
             </div>
             <p className="mt-4">
-              DorkHunt warns you when the engine you chose does not document an operator in the dork, because the results may be too broad.
+              You get a warning when your engine does not document an operator in the dork, because the results may be too broad.
             </p>
             <DocsCallout type="tip">
-              Different search engines index different content and update at different rates. For thorough reconnaissance, try the same dork across multiple engines. You might be surprised what one finds that another misses.
+              If Google finds nothing, try the same dork on Bing. Its index is different.
             </DocsCallout>
           </DocsSection>
 
-          {/* Keyboard Shortcuts */}
           <DocsSection id="keyboard-shortcuts" title="Keyboard Shortcuts">
             <p>
-              Speed up your workflow with keyboard shortcuts for common actions.
+              There are only a few:
             </p>
             <DocsTable
               headers={["Shortcut", "Action"]}
@@ -539,169 +523,162 @@ site:example.com inurl:api/docs`}
             />
           </DocsSection>
 
-          {/* Best Practices */}
           <DocsSection id="best-practices" title="Best Practices">
             <p>
-              Here are some lessons learned from researchers who use DorkHunt regularly. These aren't strict rules, just practical advice that'll make your recon more effective and keep you out of trouble.
+              A few habits that save time and trouble.
             </p>
             <div className="space-y-4 mt-6">
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">1. Always Scope to Authorized Assets</h5>
+                <h5 className="font-semibold text-green-400 mb-2">1. Check the Scope First</h5>
                 <p className="text-sm text-gray-400">
-                  This should go without saying, but it's worth repeating: only use the Target field with domains you have explicit permission to test. DorkHunt makes it easy to stay in scope, but it's your responsibility to make sure you're authorized. When in doubt, don't run the search.
+                  Read the program page before you search. A shared host or a third-party service can show up in results and still be off limits.
                 </p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">2. Start Broad, Then Get Specific</h5>
+                <h5 className="font-semibold text-green-400 mb-2">2. Start Wide</h5>
                 <p className="text-sm text-gray-400">
-                  Don't jump straight to super specific queries. Start with general reconnaissance dorks to get a feel for the target's surface area, then use category filters to drill down into interesting areas. You might discover attack surfaces you didn't even know to look for.
+                  Look at what is indexed before you search for one exact file. A subdomain you did not know about is often worth more.
                 </p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">3. Build Your Personal Toolkit</h5>
+                <h5 className="font-semibold text-green-400 mb-2">3. Keep Your Own List</h5>
                 <p className="text-sm text-gray-400">
-                  As you find dorks that work well for you, save them. Over time, you'll build a personal collection for different scenarios.
+                  Save the dorks that worked for you before and run them first on a new target.
                 </p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">4. Document Your Methodology</h5>
+                <h5 className="font-semibold text-green-400 mb-2">4. Write Down What You Searched</h5>
                 <p className="text-sm text-gray-400">
-                  Export your dork lists and include them in your reports. This shows program managers exactly how you approached reconnaissance and makes your findings more credible. Plus, if you need to reproduce your work later, you'll have a record of what you searched for.
+                  It saves you from doing the same target twice, and it helps when you write the report.
                 </p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">5. Mix Default and Generated Dorks</h5>
+                <h5 className="font-semibold text-green-400 mb-2">5. Generate for Specific Products</h5>
                 <p className="text-sm text-gray-400">
-                  The "All" mode exists for a reason. Curated dorks give you proven queries that work, while AI-generated ones give you fresh perspectives. Using both together often surfaces things you'd miss with just one approach.
+                  If you know the target runs Jira or Grafana, generate dorks for exactly that.
                 </p>
               </div>
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-4">
-                <h5 className="font-semibold text-green-400 mb-2">6. Be Respectful with Search Engines</h5>
+                <h5 className="font-semibold text-green-400 mb-2">6. Go Slowly</h5>
                 <p className="text-sm text-gray-400">
-                  Don't hammer search engines with automated requests. Click through dorks manually, take your time, and space out your searches. Search engines have rate limits and terms of service - respect them.
+                  Google shows a CAPTCHA when you open too many dorks in a row. Take a break or switch engines.
                 </p>
               </div>
             </div>
           </DocsSection>
 
-          {/* Example Workflows */}
           <DocsSection id="example-workflows" title="Example Workflows">
             <p>
-              Real-world reconnaissance workflows using DorkHunt for different security testing scenarios.
+              Three searches to try.
             </p>
 
             <div className="space-y-6 mt-6">
-              {/* Workflow A */}
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-6">
-                <h5 className="font-semibold text-green-400 mb-4 text-lg">A. Disclosure Page Hunting</h5>
+                <h5 className="font-semibold text-green-400 mb-4 text-lg">A. Find a Program</h5>
                 <div className="space-y-3 text-sm">
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">1.</div>
-                    <div>Navigate to Bug Bounty Dorks page</div>
+                    <div>Open Bug Bounty Dorks</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">2.</div>
-                    <div>Search for "security" or "disclosure" keywords</div>
+                    <div>Pick the Self-hosted or New programs topic</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">3.</div>
-                    <div>Review filtered dorks like inurl:security.txt and "responsible disclosure"</div>
+                    <div>Open a few and look for a policy page with a scope</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">4.</div>
-                    <div>Launch selected dorks in Google to find program pages</div>
+                    <div>Check that the policy covers what you want to test</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">5.</div>
-                    <div>Save the useful ones for next time</div>
+                    <div>Save the dorks that found something</div>
                   </div>
                 </div>
               </div>
 
-              {/* Workflow B */}
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-6">
-                <h5 className="font-semibold text-green-400 mb-4 text-lg">B. Targeted Admin Surface Discovery</h5>
+                <h5 className="font-semibold text-green-400 mb-4 text-lg">B. Find Admin Panels</h5>
                 <div className="space-y-3 text-sm">
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">1.</div>
-                    <div>Open Dork Search page</div>
+                    <div>Open Dork Search</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">2.</div>
-                    <div>Enter authorized target domain: target.com</div>
+                    <div>Set the target, for example target.com</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">3.</div>
-                    <div>Filter by the "Admin & Login" category</div>
+                    <div>Pick the Admin & Login category</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">4.</div>
-                    <div>Review scoped dorks like site:target.com inurl:admin</div>
+                    <div>Open dorks like site:target.com inurl:admin</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">5.</div>
-                    <div>Export visible results to TXT for systematic testing</div>
+                    <div>Note the panels that are not linked from the main site</div>
                   </div>
                 </div>
               </div>
 
-              {/* Workflow C */}
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-6">
-                <h5 className="font-semibold text-green-400 mb-4 text-lg">C. API Reconnaissance</h5>
+                <h5 className="font-semibold text-green-400 mb-4 text-lg">C. Find API Docs</h5>
                 <div className="space-y-3 text-sm">
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">1.</div>
-                    <div>Open Dork Search and enter target domain</div>
+                    <div>Open Dork Search and set the target</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">2.</div>
-                    <div>Generate custom dorks with topic: "swagger graphql api docs"</div>
+                    <div>Pick the API category</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">3.</div>
-                    <div>Switch to "All" mode to combine generated and default API dorks</div>
+                    <div>Generate more with "swagger graphql api docs"</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">4.</div>
-                    <div>Filter by "API" category to focus results</div>
+                    <div>Switch to All to see both</div>
                   </div>
                   <div className="flex gap-3">
                     <div className="text-green-400 font-mono">5.</div>
-                    <div>Launch searches and document discovered API endpoints</div>
+                    <div>Read the docs you find for endpoints the app never calls</div>
                   </div>
                 </div>
               </div>
             </div>
           </DocsSection>
 
-          {/* Safety & Scope */}
           <DocsSection id="safety-scope" title="Safety & Scope">
             <DocsCallout type="warning">
-              Let's be crystal clear: DorkHunt is a tool for authorized security research only. It's designed for bug bounty programs, penetration tests where you have written permission, and security assessments within approved scope. This tool does not give you permission to test anything.
+              DorkHunt does not give you permission to test anything. Use it on bug bounty programs, on tests you have a contract for, and on your own systems.
             </DocsCallout>
             <div className="mt-6 space-y-4">
               <p>
-                Using DorkHunt responsibly isn't just about following rules - it's about being a professional researcher who respects boundaries and builds trust with the security community.
+                Searching is passive, but what you do with a result may not be.
               </p>
-              <p className="font-semibold text-white">Here's what responsible use looks like:</p>
+              <p className="font-semibold text-white">So:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>Only test systems where you have explicit, written authorization. A bug bounty program page counts. A hunch that "they probably won't mind" does not.</li>
-                <li>Read and follow bug bounty program rules carefully. Every program has different scope and rules of engagement. Respect them.</li>
-                <li>Don't use dorks to access, download, or exfiltrate sensitive data. Finding something exposed doesn't mean you should grab it. Take a screenshot, document the finding, and report it.</li>
-                <li>Report vulnerabilities through proper channels. Use the program's designated reporting method, not Twitter or public disclosure.</li>
-                <li>Follow all applicable laws in your jurisdiction. Computer fraud laws vary by country and can be serious. Know your local regulations.</li>
-                <li>Be gentle with your reconnaissance. Don't run hundreds of automated searches in rapid succession. Manual, thoughtful searching is more effective anyway.</li>
+                <li>Test only what a program or a written agreement allows.</li>
+                <li>Follow the program's rules, even when they are stricter than the law.</li>
+                <li>If you find exposed data, don't download it. Take a screenshot and report it.</li>
+                <li>Report to the program, not on social media.</li>
+                <li>Know the computer crime laws where you live.</li>
+                <li>Search by hand. Don't script it.</li>
               </ul>
               <DocsCallout type="note">
-                Search engines have their own terms of service regarding automated queries and excessive use. Google, Bing, and DuckDuckGo all have policies about this. Read them and stay within the limits.
+                Google, Bing and DuckDuckGo all have rules against automated searches.
               </DocsCallout>
               <p className="mt-4 text-gray-400">
-                Remember: the goal is to make the internet more secure, not to cause problems. Use DorkHunt as a force for good, and you'll build a reputation as a trusted researcher that programs want to work with.
+                If you are not sure something is in scope, ask the program first.
               </p>
             </div>
           </DocsSection>
 
-          {/* FAQ */}
           <DocsSection id="faq" title="FAQ">
             <div className="space-y-6">
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
@@ -714,21 +691,21 @@ site:example.com inurl:api/docs`}
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">What happens if the AI quota is exceeded?</h5>
                 <p className="text-sm text-gray-400">
-                  If AI generation is unavailable due to API quota limits or errors, DorkHunt continues to function normally with the curated default dork collections. You can still browse, filter, scope, and export dorks.
+                  You can't generate dorks until it is back. Everything else keeps working.
                 </p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">Can I scope dorks to a specific domain?</h5>
                 <p className="text-sm text-gray-400">
-                  Yes. Set the target domain and every dork is scoped to it. Always check that a result is in scope before you test it, because third-party sites and shared hosts can appear.
+                  Yes, type it in the target field. Still check each result, because third-party sites and shared hosts can show up.
                 </p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">Can I export filtered results?</h5>
                 <p className="text-sm text-gray-400">
-                  Yes, DorkHunt supports exporting to both TXT and JSON formats. Exports respect all active filters including category selection, search terms, and target scoping.
+                  Yes, as TXT or JSON. You get exactly the list on your screen.
                 </p>
               </div>
 
@@ -742,35 +719,33 @@ site:example.com inurl:api/docs`}
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">How are categories determined?</h5>
                 <p className="text-sm text-gray-400">
-                  Curated dorks have a reviewed category. AI-generated dorks get theirs from the AI, or from keywords.
+                  Dorks in the library have a fixed one. Generated dorks get theirs from the AI, or from keywords.
                 </p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">Can I add my own custom dorks?</h5>
                 <p className="text-sm text-gray-400">
-                  Not in the app yet. You can add dorks to the files in data/dorks and open a pull request. The tests check the syntax, category and duplicates for you.
+                  Not in the app yet. Add them to the files in data/dorks on GitHub and open a pull request.
                 </p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-sm border border-green-500/20 rounded-lg p-5">
                 <h5 className="font-semibold text-green-400 mb-2">Which search engine should I use?</h5>
                 <p className="text-sm text-gray-400">
-                  Google supports the most operators, so start there. Bing, DuckDuckGo and Brave can surface pages that Google does not.
+                  Google. Try Bing or Brave when it finds nothing.
                 </p>
               </div>
             </div>
           </DocsSection>
 
-          {/* Footer */}
           <div className="mt-16 pt-8 border-t border-green-500/20 text-center text-sm text-gray-500">
-            <p>DorkHunt Documentation • For authorized security research only</p>
-            <p className="mt-2">Built for bug bounty hunters and security researchers</p>
+            <p>Only test what you have permission to test</p>
+            <p className="mt-2">Something missing? Open an issue on GitHub</p>
           </div>
         </div>
       </main>
 
-      {/* Back to Top Button */}
       {showBackToTop && (
         <button
           onClick={scrollToTop}

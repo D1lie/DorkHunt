@@ -10,13 +10,13 @@ export type AiErrorCode =
   | "AI_UNAVAILABLE"
 
 const DETAILS: Record<AiErrorCode, { message: string; status: number; retryable: boolean }> = {
-  AI_NOT_CONFIGURED: { message: "AI generation is not set up on this server.", status: 503, retryable: false },
-  AI_AUTH_FAILED: { message: "The AI provider rejected this server's API key.", status: 502, retryable: false },
-  AI_RATE_LIMIT: { message: "The AI provider is busy. Wait a moment and try again.", status: 503, retryable: true },
-  AI_MODEL_UNAVAILABLE: { message: "The configured AI model is no longer available.", status: 502, retryable: false },
-  AI_TIMEOUT: { message: "The AI took too long to answer. Try again.", status: 504, retryable: true },
-  AI_BAD_OUTPUT: { message: "The AI did not return any valid dorks. Try rephrasing your request.", status: 502, retryable: true },
-  AI_UNAVAILABLE: { message: "AI generation failed. Try again in a moment.", status: 502, retryable: true },
+  AI_NOT_CONFIGURED: { message: "Generating dorks is not set up on this server.", status: 503, retryable: false },
+  AI_AUTH_FAILED: { message: "The model provider rejected this server's API key.", status: 502, retryable: false },
+  AI_RATE_LIMIT: { message: "The model is busy. Wait a moment and try again.", status: 503, retryable: true },
+  AI_MODEL_UNAVAILABLE: { message: "The configured model is no longer available.", status: 502, retryable: false },
+  AI_TIMEOUT: { message: "That took too long. Try again.", status: 504, retryable: true },
+  AI_BAD_OUTPUT: { message: "No valid dorks came back. Try rephrasing your request.", status: 502, retryable: true },
+  AI_UNAVAILABLE: { message: "Could not generate dorks. Try again in a moment.", status: 502, retryable: true },
 }
 
 export class AiError extends Error {

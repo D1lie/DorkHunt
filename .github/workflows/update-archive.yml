@@ -2,8 +2,7 @@ name: Update dorks and program scopes
 
 on:
   schedule:
-    # Mondays and Thursdays. Each update is one production deploy, and Netlify's free plan pauses the
-    # site when its 300 monthly credits run out. A deploy costs 15, so running this daily would do that.
+    # Mondays and Thursdays. Every update is a Netlify build, so not daily.
     - cron: "17 3 * * 1,4"
   workflow_dispatch:
 

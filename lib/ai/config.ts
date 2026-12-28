@@ -2,7 +2,6 @@ export interface AiProvider {
   baseURL: string
   apiKey: string
   model: string
-  /** Provider-specific request fields. */
   extraBody?: Record<string, unknown>
 }
 

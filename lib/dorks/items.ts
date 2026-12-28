@@ -21,7 +21,6 @@ export interface DorkFilter {
   category: Category | null
 }
 
-/** Every word must appear somewhere, in any order. */
 function matches(item: DorkItem, terms: string[]): boolean {
   if (terms.length === 0) return true
   const text = `${item.query} ${item.category} ${item.description ?? ""}`.toLowerCase()

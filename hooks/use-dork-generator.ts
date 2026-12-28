@@ -11,7 +11,6 @@ interface GenerateOptions {
   hasTarget: boolean
 }
 
-/** AI generation state: results, errors and the time until the next allowed request. */
 export function useDorkGenerator() {
   const [items, setItems] = useState<DorkItem[]>([])
   const [generating, setGenerating] = useState(false)
@@ -54,7 +53,7 @@ export function useDorkGenerator() {
         setResetAt(data.resetAt)
       }
       if (!response.ok || !data?.success) {
-        setError(data?.error ?? "AI generation failed. Try again in a moment.")
+        setError(data?.error ?? "Could not generate dorks. Try again in a moment.")
         return false
       }
       const generated = (data.dorks as Dork[]).map((dork) => toItem(dork, "generated"))
@@ -74,5 +73,5 @@ export function useDorkGenerator() {
     setError(null)
   }
 
-  return { items, generating, error, remaining, secondsLeft, generate, clear, dismissError: () => setError(null) }
+  return { items, generating, error, secondsLeft, generate, clear, dismissError: () => setError(null) }
 }

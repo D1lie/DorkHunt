@@ -10,7 +10,6 @@ export default function HomePage() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section */}
         <section className="relative overflow-hidden border-b border-border/40">
           <div className="absolute inset-0 grid-pattern opacity-20" />
           <div className="absolute inset-0 scanline opacity-10" />
@@ -33,8 +32,8 @@ export default function HomePage() {
               </h1>
               
               <p className="mb-8 text-lg text-muted-foreground sm:text-xl">
-                Organize curated dorks and generate custom search queries for authorized 
-                security research and bug bounty reconnaissance.
+                Pick a target and get dorks for Google, GitHub, Shodan, FOFA and urlscan.io,
+                already scoped to it.
               </p>
               
               <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
@@ -49,7 +48,7 @@ export default function HomePage() {
                 <Button size="lg" variant="outline" asChild>
                   <Link href="/bug-bounty-dorks">
                     <Database className="mr-2 h-5 w-5" />
-                    Explore Bug Bounty Dorks
+                    Bug Bounty Dorks
                   </Link>
                 </Button>
               </div>
@@ -66,7 +65,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Stats Section */}
         <section className="border-b border-border/40 bg-muted/30">
           <div className="container py-12">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -86,14 +84,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Features Section */}
         <section className="container py-24">
           <div className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Everything You Need for Recon
+              What's Inside
             </h2>
             <p className="text-lg text-muted-foreground">
-              Powerful tools designed for security researchers and bug bounty hunters
+              I got tired of keeping dorks in text files, so they live here now
             </p>
           </div>
 
@@ -102,9 +99,9 @@ export default function HomePage() {
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Database className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold">Curated Dork Library</h3>
+              <h3 className="mb-2 text-lg font-semibold">Dork Library</h3>
               <p className="text-sm text-muted-foreground">
-                Browse dorks for web search, GitHub code, Shodan, FOFA and urlscan.io, each with what it finds and what to ignore
+                About 900 dorks. Open one to see what it finds and which results to ignore
               </p>
             </div>
 
@@ -112,9 +109,9 @@ export default function HomePage() {
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Zap className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold">AI Assisted Dork Builder</h3>
+              <h3 className="mb-2 text-lg font-semibold">Dork Generator</h3>
               <p className="text-sm text-muted-foreground">
-                Generate custom search queries using AI for specific vulnerability types and targets
+                Nothing fits? Describe what you're after and AI writes the dorks
               </p>
             </div>
 
@@ -124,7 +121,7 @@ export default function HomePage() {
               </div>
               <h3 className="mb-2 text-lg font-semibold">Saved Dorks</h3>
               <p className="text-sm text-muted-foreground">
-                Organize and save your favorite dorks and generated queries for quick access
+                Bookmark the ones that work and use them on your next target
               </p>
             </div>
 
@@ -134,21 +131,20 @@ export default function HomePage() {
               </div>
               <h3 className="mb-2 text-lg font-semibold">Export and Reuse</h3>
               <p className="text-sm text-muted-foreground">
-                Export your dorks as TXT or JSON files for use with other security tools
+                Download any list as TXT or JSON for your scripts and reports
               </p>
             </div>
           </div>
         </section>
 
-        {/* Workflow Section */}
         <section className="border-y border-border/40 bg-muted/30">
           <div className="container py-24">
             <div className="mb-16 text-center">
               <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Simple Workflow
+                How It Works
               </h2>
               <p className="text-lg text-muted-foreground">
-                Get started in three easy steps
+                From a domain to a list of searches
               </p>
             </div>
 
@@ -157,9 +153,9 @@ export default function HomePage() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
                   1
                 </div>
-                <h3 className="mb-2 text-xl font-semibold">Search or Generate</h3>
+                <h3 className="mb-2 text-xl font-semibold">Set a Target</h3>
                 <p className="text-muted-foreground">
-                  Browse curated dorks or use AI to generate custom queries for your target
+                  Type a domain or pick a public bug bounty program
                 </p>
               </div>
 
@@ -167,9 +163,9 @@ export default function HomePage() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
                   2
                 </div>
-                <h3 className="mb-2 text-xl font-semibold">Save Useful Dorks</h3>
+                <h3 className="mb-2 text-xl font-semibold">Open the Dorks</h3>
                 <p className="text-muted-foreground">
-                  Bookmark individual dorks or save a whole result set at once
+                  Work down the list. It remembers which ones you already checked
                 </p>
               </div>
 
@@ -177,23 +173,22 @@ export default function HomePage() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
                   3
                 </div>
-                <h3 className="mb-2 text-xl font-semibold">Export for Recon</h3>
+                <h3 className="mb-2 text-xl font-semibold">Keep What Works</h3>
                 <p className="text-muted-foreground">
-                  Export your dorks and integrate them into your security testing workflow
+                  Save the good ones or export the list for your notes
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Use Cases Section */}
         <section className="container py-24">
           <div className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Common Use Cases
+              What You Can Find
             </h2>
             <p className="text-lg text-muted-foreground">
-              Discover what you can find with DorkHunt
+              A few things people usually look for first
             </p>
           </div>
 
@@ -202,7 +197,7 @@ export default function HomePage() {
               <Target className="mb-3 h-8 w-8 text-primary" />
               <h3 className="mb-2 font-semibold">Disclosure Pages</h3>
               <p className="text-sm text-muted-foreground">
-                Find responsible disclosure policies and security contact information
+                Where a company wants bugs reported, and who reads them
               </p>
             </div>
 
@@ -210,7 +205,7 @@ export default function HomePage() {
               <Target className="mb-3 h-8 w-8 text-primary" />
               <h3 className="mb-2 font-semibold">Security.txt Files</h3>
               <p className="text-sm text-muted-foreground">
-                Locate security.txt files with bug bounty program details
+                The file many companies use to link their bounty program
               </p>
             </div>
 
@@ -218,7 +213,7 @@ export default function HomePage() {
               <Target className="mb-3 h-8 w-8 text-primary" />
               <h3 className="mb-2 font-semibold">Exposed Documentation</h3>
               <p className="text-sm text-muted-foreground">
-                Discover publicly accessible API docs and technical documentation
+                Swagger, Postman and GraphQL docs left open to everyone
               </p>
             </div>
 
@@ -226,26 +221,25 @@ export default function HomePage() {
               <Target className="mb-3 h-8 w-8 text-primary" />
               <h3 className="mb-2 font-semibold">Login Portals</h3>
               <p className="text-sm text-muted-foreground">
-                Identify admin panels and authentication endpoints for testing
+                Admin panels, staging logins and forgotten sign-up pages
               </p>
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
         <section className="border-t border-border/40 bg-muted/30">
           <div className="container py-24 text-center">
             <div className="mx-auto max-w-2xl">
               <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Ready to Start Hunting?
+                Got a Target?
               </h2>
               <p className="mb-8 text-lg text-muted-foreground">
-                Join security researchers using DorkHunt for authorized reconnaissance
+                Put it in and see what search engines already know about it
               </p>
               <Button size="lg" asChild className="glow">
                 <Link href="/dork-search">
                   <Search className="mr-2 h-5 w-5" />
-                  Start Searching Now
+                  Start Searching
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>

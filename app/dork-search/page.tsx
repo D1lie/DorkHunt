@@ -93,7 +93,7 @@ export default function DorkSearchPage() {
   }
 
   const handleSaveAll = () => {
-    if (saveDorks(dorks)) toast.success(`Saved ${dorks.length} dorks to your collection`)
+    if (saveDorks(dorks)) toast.success(`Saved ${dorks.length} dorks`)
     else toast.error("Your browser refused to store these. Its storage may be full.")
   }
 
@@ -137,7 +137,7 @@ export default function DorkSearchPage() {
               <div>
                 <h1 className="mb-2 text-3xl font-bold tracking-tight">Dork Search</h1>
                 <p className="text-muted-foreground">
-                  Web, GitHub, Shodan, FOFA and urlscan.io dorks, scoped to your target and opened on the right platform
+                  Set a target, then click a dork to search it
                 </p>
               </div>
 
@@ -147,10 +147,10 @@ export default function DorkSearchPage() {
                   <div className="flex-1">
                     <h2 className="mb-1 text-sm font-semibold">Quick Tips</h2>
                     <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
-                      <li>Pick a bug bounty program or type a domain, and every dork is scoped to it without the out-of-scope hosts</li>
-                      <li>Use Open next to work through the dorks. Your progress is kept for each target</li>
-                      <li>Add the GitHub organization to search only its code</li>
-                      <li>Open the details of a dork to see what it finds and which results to ignore</li>
+                      <li>Type a domain or pick a program, and the dorks only search that target</li>
+                      <li>Open next takes you through the list and remembers where you stopped</li>
+                      <li>Know the company's GitHub org? Add it to search only their code</li>
+                      <li>The arrow on a dork shows what it finds and what to ignore</li>
                     </ul>
                   </div>
                   <button
@@ -222,7 +222,7 @@ export default function DorkSearchPage() {
                     <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-yellow-500" />
                     <div className="flex-1">
                       <p className="text-yellow-500">{generator.error}</p>
-                      <p className="mt-1 text-muted-foreground">The curated dorks below still work.</p>
+                      <p className="mt-1 text-muted-foreground">The dorks below still work.</p>
                     </div>
                     <button
                       type="button"
@@ -293,8 +293,8 @@ export default function DorkSearchPage() {
                       : lists[source].length > 0
                       ? "No dorks match your filters."
                       : source === "saved"
-                      ? "Dorks you save will appear here."
-                      : "Describe what you want to find and generate dorks to see them here."
+                      ? "You have not saved any dorks yet."
+                      : "You have not generated any dorks yet."
                   }
                   action={
                     lists[source].length > 0 ? (

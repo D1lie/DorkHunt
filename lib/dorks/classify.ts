@@ -2,7 +2,6 @@ import { CATEGORY_GUIDES } from "./categories"
 import { hasPlaceholder, stripLiterals } from "./target"
 import type { Category, Dork, Platform, Scope } from "./types"
 
-// Checked in order, so the most specific rules come first.
 const CATEGORY_RULES: [Category, RegExp][] = [
   ["Program Discovery", /responsible.disclosure|bug.?bounty|vulnerability.disclosure|security\.txt|hall of fame/],
   ["Error Messages", /syntax (near|error)|warning: |fatal error|parse error|php (error|warning)|undefined function|error message/],

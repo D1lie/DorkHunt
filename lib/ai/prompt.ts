@@ -22,7 +22,6 @@ const TARGET_RULES: Record<Platform, string> = {
 
 export interface GenerateInput {
   query: string
-  /** Limits generation to one platform. */
   platform?: Platform
   hasTarget: boolean
   count: number

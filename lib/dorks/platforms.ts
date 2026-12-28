@@ -15,7 +15,6 @@ export type WebEngine = (typeof WEB_ENGINES)[number]
 interface EngineConfig {
   label: string
   url: string
-  /** Operators this engine spells differently. */
   rename: Record<string, string>
   /** Operators missing from the engine's documentation, so results may ignore them. */
   unsupported: string[]
@@ -80,7 +79,6 @@ function toBase64(text: string): string {
   return btoa(String.fromCharCode(...new TextEncoder().encode(text)))
 }
 
-/** The page that runs an already rendered query. */
 export function getSearchLink(query: string, platform: Platform, engine: WebEngine): SearchLink {
   if (platform === "github") {
     return {

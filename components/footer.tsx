@@ -16,7 +16,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm text-muted-foreground">
-              Recon intelligence for authorized security research
+              Dorks for bug bounty hunters
             </p>
           </div>
 
@@ -64,8 +64,8 @@ export function Footer() {
               Safety Notice
             </h3>
             <p className="text-xs text-muted-foreground">
-              This tool is for authorized security testing and research only.
-              Always obtain proper authorization before testing any systems.
+              Only test systems you have permission to test.
+              A search result is not permission.
             </p>
           </div>
         </div>

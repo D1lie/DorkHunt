@@ -34,7 +34,6 @@ export function loadArchive(): ArchiveData {
   return {
     updated: read<{ updated: string }>("meta.json").updated,
     sources: lists.map(({ source, dorks }) => ({ ...source, count: dorks.length })),
-    // What the scheduled updates found goes above everything else.
     dorks: dorks.sort((a, b) => (b.added ?? "").localeCompare(a.added ?? "")),
   }
 }

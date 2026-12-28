@@ -65,7 +65,6 @@ export function parseProjectDiscovery(json: string): RawDork[] {
   })
 }
 
-/** A text file with one dork per line and # comments. */
 export function parseLines(text: string, extra: Omit<RawDork, "text">): RawDork[] {
   return text
     .split(/\r?\n/)

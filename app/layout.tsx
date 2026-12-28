@@ -9,7 +9,7 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 export const metadata: Metadata = {
   title: "DorkHunt - Recon Intelligence for Bug Hunters",
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
-  description: "Organize curated dorks and generate custom search queries for authorized security research",
+  description: "Search dorks for Google, GitHub, Shodan, FOFA and urlscan.io, scoped to your target.",
   icons: {
     icon: "/logo.svg",
   },

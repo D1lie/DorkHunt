@@ -5,7 +5,7 @@ export function ReconLinks({ domain }: { domain: string }) {
   return (
     <details className="group rounded-lg border border-border bg-card">
       <summary className="cursor-pointer p-4 text-sm font-medium hover:text-primary">
-        Look beyond search engines for {domain}
+        More sources for {domain}
         <span className="ml-2 font-normal text-muted-foreground">Archives, certificates and passive DNS</span>
       </summary>
       <ul className="grid gap-2 border-t border-border p-4 sm:grid-cols-2">

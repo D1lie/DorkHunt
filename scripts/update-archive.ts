@@ -24,7 +24,6 @@ async function get(url: string): Promise<string> {
 
 const raw = (repo: string, path: string) => get(`https://raw.githubusercontent.com/${repo}/HEAD/${path}`)
 
-/** Every topic list in the repository, so new ones are picked up without a code change. */
 async function proviesec(): Promise<RawDork[]> {
   const repo = "Proviesec/google-dorks"
   const tree = JSON.parse(await get(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`)) as { tree: { path: string }[] }

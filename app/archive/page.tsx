@@ -100,8 +100,8 @@ export default function ArchivePage() {
                   <h1 className="mb-2 text-3xl font-bold tracking-tight">Dork Archive</h1>
                   <p className="text-muted-foreground">
                     {data
-                      ? `${data.dorks.length.toLocaleString("en")} dorks from ${data.sources.length} collections. Last new dork: ${data.updated}`
-                      : "Dorks from public collections, checked for new ones twice a week"}
+                      ? `${data.dorks.length.toLocaleString("en")} dorks from ${data.sources.length} collections, updated ${data.updated}`
+                      : "Dorks from public collections, updated twice a week"}
                   </p>
                 </div>
                 <Button variant="outline" size="sm" asChild>
@@ -181,7 +181,7 @@ export default function ArchivePage() {
                   title="No results found"
                   description={
                     origin === NEW && newCount === 0
-                      ? "The automatic update has not found new dorks in the last 30 days."
+                      ? "Nothing new in the last 30 days."
                       : "No dorks match your filters."
                   }
                   action={
@@ -194,7 +194,7 @@ export default function ArchivePage() {
 
               {data && (
                 <section className="rounded-lg border border-border bg-card p-6">
-                  <h2 className="mb-3 text-lg font-semibold">Where these come from</h2>
+                  <h2 className="mb-3 text-lg font-semibold">Sources</h2>
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     {data.sources.map(({ id, name, url, license, count }) => (
                       <li key={id}>
@@ -205,10 +205,6 @@ export default function ArchivePage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    Imported dorks were cleaned up, duplicates were removed and searches for private people were left out. They are
-                    checked for valid syntax, not for results.
-                  </p>
                 </section>
               )}
             </div>

@@ -6,7 +6,6 @@ interface CategoryGuide {
   severity: Severity
 }
 
-/** Shown in the details of every dork, and the default severity for AI-generated ones. */
 export const CATEGORY_GUIDES: Record<Category, CategoryGuide> = {
   "Secrets & Keys": {
     finds: "Passwords, tokens, API keys or private keys committed to code or left on a public page.",

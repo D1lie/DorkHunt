@@ -39,7 +39,6 @@ export type Scope = (typeof SCOPES)[number]
 
 export type DorkSource = "curated" | "generated" | "saved"
 
-/** One entry in data/dorks/*.json. */
 export interface Dork {
   query: string
   platform: Platform

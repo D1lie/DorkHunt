@@ -21,7 +21,6 @@ const complete: Complete = async ({ baseURL, apiKey, model, extraBody }, input) 
   return response.choices[0]?.message?.content ?? ""
 }
 
-/** Tries each provider in turn and returns the first usable answer. */
 export async function generateDorks(
   input: GenerateInput,
   providers: AiProvider[] = getProviders(),

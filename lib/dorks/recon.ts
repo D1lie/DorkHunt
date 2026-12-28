@@ -7,7 +7,6 @@ export interface ReconLink {
 const cdx = (domain: string, filter = "") =>
   `https://web.archive.org/cdx/search/cdx?url=*.${domain}&output=text&fl=original&collapse=urlkey${filter}&limit=5000`
 
-/** Archives and indexes that search engines miss. None of these send a request to the target. */
 export function reconLinks(domain: string): ReconLink[] {
   return [
     { label: "Archived URLs", finds: "Every page the Wayback Machine knows, including removed ones", url: cdx(domain) },
