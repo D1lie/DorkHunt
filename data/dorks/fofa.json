@@ -1,0 +1,11 @@
+[
+  {"query":"title=\"Swagger UI\"","platform":"fofa","category":"API","severity":"low","scope":"auto","description":"Swagger consoles."},
+  {"query":"title=\"Grafana\"","platform":"fofa","category":"Exposed Services","severity":"medium","scope":"auto","description":"Grafana dashboards."},
+  {"query":"app=\"Jenkins\"","platform":"fofa","category":"CI/CD & DevOps","severity":"medium","scope":"auto","description":"Jenkins servers."},
+  {"query":"title=\"phpMyAdmin\"","platform":"fofa","category":"Database & Backups","severity":"medium","scope":"auto","description":"phpMyAdmin consoles."},
+  {"query":"title=\"n8n.io - Workflow Automation\"","platform":"fofa","category":"Exposed Services","severity":"high","scope":"auto","description":"n8n automation servers, which store credentials for other services."},
+  {"query":"title=\"Index of /\"","platform":"fofa","category":"Open Directories","severity":"medium","scope":"auto","description":"Web servers that list their files."},
+  {"query":"body=\"Whitelabel Error Page\"","platform":"fofa","category":"Error Messages","severity":"low","scope":"auto","description":"Spring Boot apps. Check them for actuators."},
+  {"query":"cert=\"{domain}\" && status_code=\"200\"","platform":"fofa","category":"Other","severity":"info","scope":"template","description":"Every host with a certificate for the target, including ones outside its DNS."},
+  {"query":"cert.subject.cn=\"{domain}\" && port!=\"443\"","platform":"fofa","category":"Other","severity":"low","scope":"template","description":"The target's certificates on unusual ports."}
+]

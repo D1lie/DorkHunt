@@ -1,146 +1,98 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
-import { Search, Download, Copy, FileText, FileJson } from "lucide-react"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { DorkCardRow } from "@/components/dork-card-row"
+import { useEffect, useState } from "react"
+import { Search } from "lucide-react"
+import { DorkList } from "@/components/dork-list"
 import { EmptyState } from "@/components/empty-state"
+import { EngineSelect } from "@/components/engine-select"
+import { ExportButtons } from "@/components/export-buttons"
+import { Footer } from "@/components/footer"
 import { DorkListSkeleton } from "@/components/loading-skeleton"
-import { categorizeDork } from "@/lib/dork-categorizer"
-import { downloadFile, getTimestampedFilename, exportDorksAsTxt, exportDorksAsJson } from "@/lib/parser"
-import { storage } from "@/lib/storage"
-import { toast } from "sonner"
+import { Navbar } from "@/components/navbar"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { filterItems, toItem } from "@/lib/dorks/items"
+import type { Dork, DorkItem } from "@/lib/dorks/types"
+import { updateTarget, useTarget } from "@/lib/storage"
+
+/** Each one is the start of the descriptions in data/dorks/programs.json. */
+const TOPICS = [
+  "One company", "Self-hosted", "Pays rewards", "New programs", "Platform", "Crypto", "AI product", "Industry", "Government", "Language",
+]
 
 export default function BugBountyDorksPage() {
-  const [dorks, setDorks] = useState<string[]>([])
-  const [searchQuery, setSearchQuery] = useState("")
-  const [loading, setLoading] = useState(true)
-  const [savedCount, setSavedCount] = useState(0)
+  const [dorks, setDorks] = useState<DorkItem[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [text, setText] = useState("")
+  const [topic, setTopic] = useState<string | null>(null)
+  const { form, target } = useTarget()
 
   useEffect(() => {
-    loadDorks()
-    updateSavedCount()
+    fetch("/api/bug-bounty-dorks")
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((data: { dorks: Dork[] }) => setDorks(data.dorks.map((dork) => toItem(dork, "curated"))))
+      .catch(() => {
+        setDorks([])
+        setFailed(true)
+      })
   }, [])
 
-  const loadDorks = async () => {
-    try {
-      const response = await fetch("/api/bug-bounty-dorks")
-      const data = await response.json()
-      setDorks(data.dorks || [])
-    } catch (error) {
-      toast.error("Failed to load dorks")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const updateSavedCount = () => {
-    setSavedCount(storage.getSavedDorks().length)
-  }
-
-  const filteredDorks = useMemo(() => {
-    if (!searchQuery.trim()) return dorks
-    const query = searchQuery.toLowerCase()
-    return dorks.filter((dork) => dork.toLowerCase().includes(query))
-  }, [dorks, searchQuery])
-
-  const handleCopyAll = async () => {
-    try {
-      const text = filteredDorks.join("\n")
-      await navigator.clipboard.writeText(text)
-      toast.success(`Copied ${filteredDorks.length} dorks`)
-    } catch (error) {
-      toast.error("Failed to copy")
-    }
-  }
-
-  const handleExportTxt = () => {
-    const content = exportDorksAsTxt(filteredDorks)
-    const filename = getTimestampedFilename("bug-bounty-dorks", "txt")
-    downloadFile(content, filename, "text/plain")
-    toast.success("Exported as TXT")
-  }
-
-  const handleExportJson = () => {
-    const content = exportDorksAsJson(filteredDorks)
-    const filename = getTimestampedFilename("bug-bounty-dorks", "json")
-    downloadFile(content, filename, "application/json")
-    toast.success("Exported as JSON")
-  }
+  const inTopic = (dorks ?? []).filter(({ description }) => !topic || description?.startsWith(`${topic}: `))
+  const filtered = filterItems(inTopic, { text, platform: "all", category: null })
 
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      
+
       <main className="flex-1">
         <div className="container py-8">
           <div className="mb-8">
             <h1 className="mb-2 text-3xl font-bold tracking-tight">Bug Bounty Dorks</h1>
-            <p className="text-muted-foreground">
-              Curated discovery queries for common bug bounty recon workflows
-            </p>
+            <p className="text-muted-foreground">Find bug bounty programs, disclosure policies and security contacts</p>
           </div>
 
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Search dorks..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={handleCopyAll}>
-                <Copy className="mr-2 h-4 w-4" />
-                Copy All
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleExportTxt}>
-                <FileText className="mr-2 h-4 w-4" />
-                Export TXT
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleExportJson}>
-                <FileJson className="mr-2 h-4 w-4" />
-                Export JSON
-              </Button>
-            </div>
+          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Topic">
+            {TOPICS.map((name) => (
+              <button key={name} type="button" aria-pressed={topic === name} onClick={() => setTopic(topic === name ? null : name)}>
+                <Badge variant={topic === name ? "default" : "outline"}>{name}</Badge>
+              </button>
+            ))}
           </div>
 
-          {/* Results Count */}
-          <div className="mb-4 text-sm text-muted-foreground">
-            Showing {filteredDorks.length} of {dorks.length} dorks
-            {savedCount > 0 && ` • ${savedCount} saved`}
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <Input
+              aria-label="Company domain (optional)"
+              placeholder="Check a company, e.g. example.com"
+              value={form.domain}
+              onChange={(e) => updateTarget({ domain: e.target.value })}
+              className="min-w-48 flex-1"
+            />
+            <Input
+              aria-label="Filter dorks"
+              placeholder="Search dorks..."
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              className="min-w-48 flex-1"
+            />
+            <EngineSelect />
+            {filtered.length > 0 && <ExportButtons dorks={filtered} target={target} filePrefix="bug-bounty-dorks" />}
           </div>
 
-          {/* Dorks List */}
-          {loading ? (
+          {dorks === null ? (
             <DorkListSkeleton count={10} />
-          ) : filteredDorks.length === 0 ? (
+          ) : filtered.length > 0 ? (
+            <>
+              <p className="mb-4 text-sm text-muted-foreground">
+                Showing {filtered.length} of {dorks.length} dorks
+              </p>
+              <DorkList key={`${topic}|${text}`} dorks={filtered} target={target} />
+            </>
+          ) : (
             <EmptyState
               icon={Search}
-              title="No dorks found"
-              description={
-                searchQuery
-                  ? "Try adjusting your search query"
-                  : "No dorks available"
-              }
+              title={failed ? "The dorks did not load" : "No dorks found"}
+              description={failed ? "Reload the page to try again." : "Try a different search."}
             />
-          ) : (
-            <div className="space-y-3">
-              {filteredDorks.map((dork, index) => (
-                <DorkCardRow
-                  key={index}
-                  dork={dork}
-                  category={categorizeDork(dork)}
-                  onSave={updateSavedCount}
-                />
-              ))}
-            </div>
           )}
         </div>
       </main>

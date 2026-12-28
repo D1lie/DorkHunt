@@ -1,0 +1,21 @@
+[
+  {"query":"page.domain:{domain} AND page.url:(token OR access_token OR id_token OR jwt)","platform":"urlscan","category":"Secrets & Keys","severity":"high","scope":"template","description":"Scanned links with a token in the address. Report the leak without using the token."},
+  {"query":"page.domain:{domain} AND page.url:(reset OR invite OR activate OR verify)","platform":"urlscan","category":"Secrets & Keys","severity":"high","scope":"template","description":"Password reset, invite and activation links that ended up in public scans. They can belong to real users, so do not open them."},
+  {"query":"page.url:(redirect_uri OR redirect_url OR return_to OR returnUrl)","platform":"urlscan","category":"Injection Points","severity":"medium","scope":"auto","description":"Redirect parameters to test for open redirects and OAuth mistakes."},
+  {"query":"page.url:(upload OR import OR export OR download)","platform":"urlscan","category":"Injection Points","severity":"medium","scope":"auto","description":"Upload and export features, which often lack access checks."},
+  {"query":"page.url:(swagger OR openapi OR \"api-docs\")","platform":"urlscan","category":"API","severity":"medium","scope":"auto","description":"API documentation pages."},
+  {"query":"page.url:graphql","platform":"urlscan","category":"API","severity":"medium","scope":"auto","description":"GraphQL endpoints and consoles."},
+  {"query":"page.mimeType:\"application/json\"","platform":"urlscan","category":"API","severity":"medium","scope":"auto","description":"Endpoints that answered a plain visit with JSON."},
+  {"query":"page.url:(staging OR dev OR uat OR qa)","platform":"urlscan","category":"Exposed Services","severity":"medium","scope":"auto","description":"Test and staging hosts somebody has visited."},
+  {"query":"page.title:(jenkins OR gitlab OR grafana OR kibana OR sonarqube)","platform":"urlscan","category":"CI/CD & DevOps","severity":"medium","scope":"auto","description":"Build and monitoring tools."},
+  {"query":"page.title:(admin OR dashboard OR \"control panel\")","platform":"urlscan","category":"Admin & Login","severity":"medium","scope":"auto","description":"Admin panels and dashboards."},
+  {"query":"page.url:(sso OR saml OR oauth)","platform":"urlscan","category":"Admin & Login","severity":"low","scope":"auto","description":"Single sign-on pages and flows."},
+  {"query":"page.title:(phpMyAdmin OR Adminer)","platform":"urlscan","category":"Database & Backups","severity":"high","scope":"auto","description":"Database consoles reachable from the internet."},
+  {"query":"page.title:\"index of\"","platform":"urlscan","category":"Open Directories","severity":"medium","scope":"auto","description":"Directory listings."},
+  {"query":"page.status:(500 OR 502 OR 503)","platform":"urlscan","category":"Error Messages","severity":"low","scope":"auto","description":"Pages that failed when they were scanned."},
+  {"query":"page.url:(debug OR trace OR phpinfo OR actuator)","platform":"urlscan","category":"Error Messages","severity":"medium","scope":"auto","description":"Debug and diagnostic pages."},
+  {"query":"page.mimeType:\"application/pdf\"","platform":"urlscan","category":"Documents & PII","severity":"medium","scope":"auto","description":"PDF files that were opened through a scan."},
+  {"query":"domain:(s3.amazonaws.com OR blob.core.windows.net OR storage.googleapis.com OR firebaseio.com)","platform":"urlscan","category":"Cloud Infrastructure","severity":"medium","scope":"auto","description":"Pages that load files from cloud storage, which shows bucket names to check."},
+  {"query":"domain:{domain} AND NOT page.domain:{domain}","platform":"urlscan","category":"Third-Party Services","severity":"low","scope":"template","description":"Other sites that load something from the target, such as partners and forgotten microsites."},
+  {"query":"date:>now-30d","platform":"urlscan","category":"Other","severity":"info","scope":"auto","description":"Everything on the target scanned in the last 30 days, a quick way to see what is new."}
+]
