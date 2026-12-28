@@ -10,7 +10,7 @@ DorkHunt is a recon tool I built for bug hunters and security researchers. The i
 
 - Live site: https://dorkhunt.netlify.app
 - GitHub: https://github.com/D1lie/DorkHunt
-- Built with: Next.js 15, TypeScript, Tailwind CSS, Gemini API
+- Built with: Next.js 16, TypeScript, Tailwind CSS, any OpenAI-compatible AI API
 - Still in progress — v1.0 is out but there's more coming
 
 ---
@@ -57,25 +57,27 @@ For components, I'm using shadcn/ui. Don't reinvent the wheel — check `compone
 
 ## How the API Works
 
-There are three API routes:
+There are four API routes:
 
-- `/api/default-dorks` — reads `data/Dorks.txt` and returns the list
-- `/api/bug-bounty-dorks` — reads `data/bugbountydorks.txt`
-- `/api/generate-dorks` — calls the Gemini API to generate custom dorks
+- `/api/default-dorks` — the recon library from `data/dorks/`
+- `/api/bug-bounty-dorks` — the program discovery list from `data/dorks/programs.json`
+- `/api/archive` — the archive from `data/archive/`, which a GitHub Action updates twice a week
+- `/api/programs` — public bug bounty scopes from `data/programs/`, updated by the same action
+- `/api/generate-dorks` — asks the AI for custom dorks and drops any with invalid syntax
 
-For the Gemini integration, you need a `GEMINI_API_KEY` in your `.env.local`. Without it, the AI generation won't work but everything else still does — the curated dorks load fine.
+AI generation needs `AI_API_KEY` in your `.env.local`. Without it, everything else still works. Models get retired, so if generation starts failing, set `AI_MODEL` to a current one. See `.env.example`.
 
-The model defaults to `gemini-2.0-flash` but you can override it with `GEMINI_MODEL` in your env file.
+The AI only sees the description the user typed. The target domain stays in the browser, and the AI writes `{domain}` instead.
 
 ---
 
 ## What's Still Being Worked On
 
-A few things aren't perfect yet:
+Next up:
 
-- **AI generation** — it works, but it needs a solid API key. Free-tier Gemini keys hit rate limits pretty fast. I'm looking into a better way to handle this for public users.
-- **Mobile layout** — mostly done but still tweaking a few pages.
-- **More dorks** — planning to expand the curated lists with more categories.
+- **Program workspaces** — import a program's scope, and track which dorks you've run
+- **Collecting results** — run dorks through your own search API key and collect the results in one place
+- **Monitoring** — get told about new results only
 
 ---
 
@@ -85,31 +87,38 @@ A few things aren't perfect yet:
 app/
   page.tsx                  → Home / landing page
   dork-search/              → Main search + AI generation page
-  bug-bounty-dorks/         → Curated bug bounty dorks
+  archive/                  → Dorks from public collections
+  feed.xml/                 → RSS with new archive dorks
+  bug-bounty-dorks/         → Program discovery dorks
   docs/                     → Documentation
-  api/
-    default-dorks/          → Serves the default dorks list
-    bug-bounty-dorks/       → Serves the bug bounty dorks list
-    generate-dorks/         → Gemini AI generation endpoint
+  api/                      → The four routes above
 
 components/
-  navbar.tsx                → Sticky top nav, mobile hamburger included
-  footer.tsx                → Footer with nav links and safety notice
-  dork-card-row.tsx         → Single dork row used on bug bounty page
-  dork-results-list.tsx     → Dork list used on dork search page
-  dork-row-actions.tsx      → The search / copy / save buttons on each row
-  dork-search-sidebar.tsx   → Target domain input + category filters
+  dork-list.tsx, dork-row.tsx → The dork list used on every dork page
+  dork-search-sidebar.tsx   → Target, engine and category filters
+  engine-select.tsx         → Web search engine picker
+  export-buttons.tsx        → Copy all, TXT and JSON
+
+hooks/
+  use-dork-generator.ts     → AI generation state and rate limit countdown
 
 lib/
-  dorks.server.ts           → Reads dork files from disk (server-side only)
-  gemini.ts                 → Gemini API client
-  storage.ts                → Saves/loads dorks from localStorage
-  dork-utils.ts             → Helpers for creating and filtering dork items
-  dork-categorizer.ts       → Figures out what category a dork belongs to
+  dorks/types.ts            → What a dork is. Start here
+  dorks/target.ts           → Applies a target to a dork
+  dorks/platforms.ts        → Search URLs and operator translation
+  dorks/validate.ts         → Syntax checks for the library and AI output
+  dorks/classify.ts         → Guesses platform and category for plain text
+  dorks/categories.ts       → What each category finds, and its false positives
+  archive/                  → Sources, parsing, cleaning and merging for the archive
+  ai/                       → Providers, prompt, parsing and errors
+  rate-limit.ts             → Limits for AI generation
+  storage.ts                → Everything kept in localStorage
 
-data/
-  Dorks.txt                 → 995+ default dorks
-  bugbountydorks.txt        → 129 bug bounty specific dorks
+data/dorks/                 → The library, one file per platform
+data/archive/               → Imported dorks, one file per collection. Do not edit by hand
+scripts/update-archive.ts   → The archive import
+scripts/update-programs.ts  → The program scope import
+tests/                      → Run with npm test
 ```
 
 ---

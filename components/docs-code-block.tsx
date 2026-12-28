@@ -5,10 +5,9 @@ import { Check, Copy } from "lucide-react";
 
 interface DocsCodeBlockProps {
   code: string;
-  language?: string;
 }
 
-export function DocsCodeBlock({ code, language = "text" }: DocsCodeBlockProps) {
+export function DocsCodeBlock({ code }: DocsCodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {

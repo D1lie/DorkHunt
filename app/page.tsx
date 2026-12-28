@@ -56,7 +56,7 @@ export default function HomePage() {
               
               <div className="mt-8">
                 <Button variant="link" asChild>
-                  <Link href="#docs">
+                  <Link href="/docs">
                     View Documentation
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -71,16 +71,16 @@ export default function HomePage() {
           <div className="container py-12">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               <div className="text-center">
-                <div className="mb-2 text-4xl font-bold text-primary">930+</div>
-                <div className="text-sm text-muted-foreground">Curated Dorks</div>
+                <div className="mb-2 text-4xl font-bold text-primary">18,000+</div>
+                <div className="text-sm text-muted-foreground">Dorks, Updated Twice a Week</div>
+              </div>
+              <div className="text-center">
+                <div className="mb-2 text-4xl font-bold text-primary">5</div>
+                <div className="text-sm text-muted-foreground">Platforms: Web, GitHub, Shodan, FOFA, urlscan.io</div>
               </div>
               <div className="text-center">
                 <div className="mb-2 text-4xl font-bold text-primary">AI</div>
-                <div className="text-sm text-muted-foreground">Powered Generation</div>
-              </div>
-              <div className="text-center">
-                <div className="mb-2 text-4xl font-bold text-primary">∞</div>
-                <div className="text-sm text-muted-foreground">Search Workflows</div>
+                <div className="text-sm text-muted-foreground">Assisted Generation</div>
               </div>
             </div>
           </div>
@@ -102,9 +102,9 @@ export default function HomePage() {
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Database className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold">Curated Bug Bounty Dorks</h3>
+              <h3 className="mb-2 text-lg font-semibold">Curated Dork Library</h3>
               <p className="text-sm text-muted-foreground">
-                Access a comprehensive collection of pre-built dorks for discovering bug bounty programs
+                Browse dorks for web search, GitHub code, Shodan, FOFA and urlscan.io, each with what it finds and what to ignore
               </p>
             </div>
 
@@ -122,7 +122,7 @@ export default function HomePage() {
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Save className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold">Saved Recon Lists</h3>
+              <h3 className="mb-2 text-lg font-semibold">Saved Dorks</h3>
               <p className="text-sm text-muted-foreground">
                 Organize and save your favorite dorks and generated queries for quick access
               </p>
@@ -169,7 +169,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="mb-2 text-xl font-semibold">Save Useful Dorks</h3>
                 <p className="text-muted-foreground">
-                  Bookmark individual dorks or save entire result sets as named lists
+                  Bookmark individual dorks or save a whole result set at once
                 </p>
               </div>
 

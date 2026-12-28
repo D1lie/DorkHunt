@@ -18,34 +18,42 @@ Hey, so I built this thing called DorkHunt because I was tired of keeping my dor
 
 ## 🛑 Heads up about AI Generation
 
-The AI dork generation feature needs an NVIDIA API key to work. I'm just one person running this, so I can't foot the bill for everyone's API usage. Here's how to get it working:
+AI generation needs an API key. Everything else works without one. I'm just one person running this, so I can't foot the bill for everyone's API usage. Here's how to get it working:
 
-- Grab a free API key from [NVIDIA NIM](https://nvidia.com) and drop it in your `.env.local`
+- Grab an API key from [NVIDIA](https://build.nvidia.com), or any other OpenAI-compatible service, and drop it in your `.env.local`
 - If you want to help keep the public instance alive with a donated key, hit me up — would genuinely appreciate it
 
 ---
 
 ## 🎯 What it does
 
-- **Curated Dorks** — a big list of hand-picked queries for finding bug bounty programs, exposed files, admin panels, and more
-- **AI Generation** — type what you're looking for and the AI writes the dorks for you. Works surprisingly well
-- **Target Scoping** — enter a domain and every dork automatically gets `site:yourdomain.com` added. Keeps you in scope
-- **Category Filters** — filter by API, Admin/Login, Config Files, PII, etc. so you're not scrolling through 1000 unrelated queries
-- **Save & Export** — save your favorites, build lists, export to `.txt` or `.json` for your other tools
+- **Five platforms** — curated dorks for web search, GitHub code search, Shodan, FOFA and urlscan.io. Each one opens where it actually works
+- **Dork archive** — 17,000+ more from seven public collections, including the Google Hacking Database and ProjectDiscovery. It checks them for new dorks twice a week
+- **Program scopes** — pick from 670+ public programs on HackerOne, Bugcrowd, Intigriti and YesWeHack. Targets are filled in and out-of-scope hosts are left out of the search
+- **Progress per target** — "Open next" walks you through the dorks and remembers what you checked
+- **Beyond search engines** — one-click archived URLs, certificates and passive DNS for your target
+- **Target scoping** — enter a domain and every dork is scoped with the right syntax: `site:`, your GitHub org, `hostname:`, `domain=` or `page.domain:`
+- **Explained dorks** — every dork has a category, a severity, what it finds and which false positives to expect
+- **AI generation** — describe what you're looking for and get dorks that are syntax-checked before you see them. Your target is never sent to the AI
+- **Pick your engine** — Google, Bing, DuckDuckGo or Brave, with operators translated and a warning when an engine doesn't document one
+- **Save & export** — save your favorites, or export to `.txt` or `.json` for your other tools
 
 ---
 
 ## 🛠️ Stack
 
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - TypeScript
 - Tailwind CSS
 - Shadcn UI
-- DeepSeek V3.1 + Mistral Devstral via NVIDIA NIM (with automatic fallback)
+- Any OpenAI-compatible AI API, with automatic fallback to a second model
+- Vitest
 
 ---
 
 ## 🚀 Running it locally
+
+You need Node.js 22.12 or newer.
 
 ```bash
 git clone https://github.com/D1lie/DorkHunt.git
@@ -60,17 +68,49 @@ cp .env.example .env.local
 ```
 
 ```env
-NVIDIA_API_KEY=your_key_here
-
-# optional fallback key (different model, kicks in if primary fails)
-NVIDIA_API_KEY_FALLBACK=your_fallback_key_here
+AI_API_KEY=your_key_here
 ```
+
+[.env.example](.env.example) lists the optional settings, like using a different model. The older `NVIDIA_API_KEY` names still work.
 
 Then just run:
 
 ```bash
 npm run dev
 ```
+
+---
+
+## ➕ Adding dorks
+
+Dorks live in `data/dorks/`, one per line:
+
+```json
+{"query":"site:{domain} ext:env","platform":"web","category":"Config Files","severity":"high","scope":"template"}
+```
+
+`scope` decides what a target does to the dork:
+
+| Scope | Use it for |
+|---|---|
+| `auto` | Most dorks. The target is added for you |
+| `template` | Dorks with `{domain}`, `{org}` or `{keyword}` in them |
+| `mention` | Dorks that search a third-party site, like Pastebin |
+| `global` | Dorks that should never change |
+
+Add a `description` when the category doesn't make it obvious what the dork finds. Then run `npm test`, which checks syntax, categories and duplicates.
+
+---
+
+## 🔄 The archive
+
+[update-archive.yml](.github/workflows/update-archive.yml) runs every Monday and Thursday. It also refreshes the program scopes from [bounty-targets-data](https://github.com/arkadiyt/bounty-targets-data) (MIT). Each update is one production deploy, and on Netlify's free plan a daily one would use up the monthly credits and pause the site. It downloads each collection, cleans the dorks, drops duplicates and anything with broken syntax, and commits what is new. If the site deploys from `main`, that commit also publishes it. New dorks get a **New** badge and appear in the RSS feed at `/feed.xml`.
+
+- Run it yourself: `npm run archive:update`
+- Add a collection: list it in `lib/archive/sources.ts`, add a loader in `scripts/update-archive.ts`, and put its licence in `data/archive/licenses/`
+- Remove a dork for good: delete its line, then add `{"platform":"web","query":"..."}` to `data/archive/blocked.json`
+
+The archived dorks keep the licence of the collection they came from. The GHDB file is GPL-2.0. The rest of this project is MIT.
 
 ---
 

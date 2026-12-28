@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 interface DocsTableProps {
   headers: string[];
   rows: string[][];

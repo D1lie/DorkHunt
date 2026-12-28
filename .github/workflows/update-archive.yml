@@ -1,0 +1,43 @@
+name: Update dorks and program scopes
+
+on:
+  schedule:
+    # Mondays and Thursdays. Each update is one production deploy, and Netlify's free plan pauses the
+    # site when its 300 monthly credits run out. A deploy costs 15, so running this daily would do that.
+    - cron: "17 3 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-archive
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run archive:update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # A failure here keeps the saved scopes and still publishes new dorks.
+      - run: npm run programs:update
+        continue-on-error: true
+      # Nothing is published unless every dork passes the syntax and duplicate checks.
+      - run: npm test
+      - name: Publish the update
+        run: |
+          git add data/archive data/programs
+          if git diff --cached --quiet; then
+            echo "Nothing new"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update dork archive and program scopes"
+          git push
